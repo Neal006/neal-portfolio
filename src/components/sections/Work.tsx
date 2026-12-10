@@ -45,7 +45,7 @@ function ProjectCard({ project: p, index, size }: { project: Project; index: num
       <span
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: "radial-gradient(500px circle at var(--mx) var(--my), rgba(255,91,35,0.10), transparent 45%)" }}
+        style={{ background: "radial-gradient(500px circle at var(--mx) var(--my), rgba(187,35,43,0.08), transparent 45%)" }}
       />
       <span
         aria-hidden
@@ -57,7 +57,7 @@ function ProjectCard({ project: p, index, size }: { project: Project; index: num
 
       <div className="relative flex items-center justify-between gap-4">
         <span className="eyebrow">{p.category} · {p.year}</span>
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] transition-all duration-500 group-hover:rotate-45 group-hover:border-[var(--ember)] group-hover:bg-[var(--ember)] group-hover:text-black">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] transition-all duration-500 group-hover:rotate-45 group-hover:border-[var(--ember)] group-hover:bg-[var(--ember)] group-hover:text-white">
           ↗
         </span>
       </div>

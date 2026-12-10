@@ -85,27 +85,27 @@ void main(){
   float maj = fract(lines / 5.0);
   float major = 1.0 - smoothstep(0.0, lw * 2.2, min(maj, 1.0 - maj) * 5.0);
 
-  vec3 base  = vec3(0.039, 0.039, 0.043);
-  vec3 ember = vec3(1.0, 0.357, 0.137);
-  vec3 paper = vec3(0.933, 0.925, 0.906);
+  // light theme: blue ink and red heat drawn onto white paper
+  vec3 paper = vec3(1.0);
+  vec3 blue  = vec3(0.125, 0.188, 0.604);   // #20309A
+  vec3 ember = vec3(0.733, 0.137, 0.169);   // #BB232B
 
   float heat = clamp(smoothstep(0.58, 0.92, h) + glow * 1.3, 0.0, 1.0);
-  vec3 ink = mix(paper * 0.12, ember * 0.95, heat);
+  vec3 ink = mix(blue, ember, heat);
+  float k = mix(0.12, 0.95, heat);
 
-  vec3 col = base + vec3(0.10, 0.065, 0.05) * diff * att * 1.7;   // lit terrain fill
-  col += line * ink * (0.55 + 0.45 * diff) + major * ink * 0.45;   // lines catch the light
-  col += ember * spec * att * (0.35 + glow) * 0.9;                 // wet ember highlights
+  vec3 col = mix(paper, blue, 0.06 * (1.0 - min(diff * att * 1.7, 1.0)));   // relief shading
+  col = mix(col, ink, clamp((line * (0.55 + 0.45 * diff) + major * 0.45) * k, 0.0, 1.0));
+  col = mix(col, ember, clamp(spec * att * (0.35 + glow) * 0.6, 0.0, 1.0));  // highlights
   float sd = distance(p, mp);
-  col += ember * exp(-sd * sd * 8.0) * (0.08 + 0.28 * u_energy);   // soft bloom halo
-  col += ember * glow * 0.16;
+  col = mix(col, ember, clamp(exp(-sd * sd * 8.0) * (0.04 + 0.18 * u_energy) + glow * 0.1, 0.0, 1.0));
 
-  // atmospheric depth: far terrain fades into the background
+  // atmospheric depth: far terrain fades into the paper
   float z = 1.0 + (p.y + 0.5) * tilt;
-  col = mix(col, base, smoothstep(1.0, 1.0 + tilt * 0.95, z) * 0.85);
+  col = mix(col, paper, smoothstep(1.0, 1.0 + tilt * 0.95, z) * 0.85);
 
   vec2 c = gl_FragCoord.xy / u_res - 0.5;
-  col *= (1.0 - dot(c, c) * 1.2) * u_intro;
-  col = 1.0 - exp(-col * 1.35);                                     // soft tone-map
+  col = mix(paper, col, clamp((1.0 - dot(c, c) * 1.2) * u_intro, 0.0, 1.0));
   o = vec4(col, 1.0);
 }`;
 
@@ -267,7 +267,7 @@ export default function HeroCanvas() {
     <div
       aria-hidden
       className="absolute inset-0 -z-10"
-      style={{ background: "radial-gradient(80% 60% at 75% 55%, #2a120a 0%, var(--bg) 70%)" }}
+      style={{ background: "radial-gradient(80% 60% at 75% 55%, #eef0fb 0%, var(--bg) 70%)" }}
     >
       <canvas ref={ref} className="h-full w-full" />
     </div>

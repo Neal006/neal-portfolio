@@ -31,7 +31,7 @@ const jetbrainsMono = JetBrains_Mono({
 const SEO = {
   title: "Neal Daftary | Software & AI Engineer · Open-Source Contributor",
   description:
-    "Neal Daftary, Software & AI Engineer from Ahmedabad. SWE intern at Curriculo; merged contributor to Google DeepMind, Hugging Face Transformers, OpenCV, Anthropic and Cloudflare. IEEE-published, HACKaMINeD 2026 winner.",
+    "Neal Daftary, Software & AI Engineer from Ahmedabad. AI SWE intern at Valencia Nutrition and AI Engineer at Team CON-SOL-E; merged contributor to Google DeepMind (MuJoCo, TORAX), Hugging Face Transformers, OpenCV, Anthropic and Cloudflare. IEEE-published, HACKaMINeD 2026 winner.",
   url: personal.site,
   image: `${personal.site}/og`,
 };
@@ -40,8 +40,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0a0a0b",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
@@ -60,6 +60,7 @@ export const metadata: Metadata = {
     "OpenCV contributor",
     "Claude Code Action contributor",
     "Cloudflare workers-sdk contributor",
+    "MuJoCo contributor",
     "Curriculo software engineer",
     "Nirma University AI ML",
     "IEEE Sensors Letters CatBoost",
@@ -111,7 +112,7 @@ const jsonLd = {
       address: { "@type": "PostalAddress", addressLocality: "Ahmedabad", addressRegion: "Gujarat", addressCountry: "IN" },
       sameAs: [personal.githubUrl, personal.linkedinUrl, publication.url],
       alumniOf: { "@type": "CollegeOrUniversity", name: "Nirma University", url: "https://nirmauni.ac.in" },
-      worksFor: { "@type": "Organization", name: "Curriculo", url: "https://curriculo.me/" },
+      worksFor: { "@type": "Organization", name: "Valencia Nutrition Limited" },
       knowsAbout: [
         "Machine Learning", "Computer Vision", "Large Language Models", "RAG", "Agentic AI", "MLOps",
         "Next.js", "NestJS", "FastAPI", "PostgreSQL", "Kubernetes", "AWS", "JAX", "PyTorch",
@@ -146,7 +147,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning /* data-intro-seen is set by the pre-paint script below */
       className={`${interTight.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >

@@ -119,10 +119,10 @@ export default function Chatbot() {
           height: 56,
           background: open
             ? "var(--bg-elevated)"
-            : "linear-gradient(135deg, #FF5B23 0%, #C63F17 100%)",
+            : "linear-gradient(135deg, #BB232B 0%, #8E1A21 100%)",
           color: open ? "var(--text)" : "#fff",
           border: "2px solid var(--accent-y)",
-          boxShadow: open ? "0 0 0 0 transparent" : "0 0 28px rgba(255,91,35,0.45)",
+          boxShadow: open ? "0 0 0 0 transparent" : "0 0 28px rgba(187,35,43,0.45)",
         }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
@@ -172,7 +172,7 @@ export default function Chatbot() {
               background: "var(--bg-card)",
               border: "1px solid var(--border)",
               boxShadow:
-                "0 32px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,91,35,0.2)",
+                "0 32px 80px rgba(32,48,154,0.25), 0 0 0 1px rgba(187,35,43,0.2)",
             }}
           >
             {/* Header */}
@@ -190,7 +190,7 @@ export default function Chatbot() {
                 style={{
                   width: 36,
                   height: 36,
-                  background: "linear-gradient(135deg, #FF5B23, #C63F17)",
+                  background: "linear-gradient(135deg, #BB232B, #8E1A21)",
                   color: "#fff",
                 }}
               >
@@ -254,7 +254,7 @@ export default function Chatbot() {
                       style={{
                         width: 22,
                         height: 22,
-                        background: "linear-gradient(135deg, #FF5B23, #C63F17)",
+                        background: "linear-gradient(135deg, #BB232B, #8E1A21)",
                         color: "#fff",
                         fontWeight: 700,
                       }}

@@ -24,6 +24,9 @@ function mapPullRequest(node: unknown): PullRequest | null {
   if (repo.isPrivate !== false) return null;
   if (typeof node.number !== "number" || !state || !PR_STATES.includes(state)) return null;
   if (Object.values(fields).some((v) => v === null)) return null;
+  // Bot-merged repos (e.g. PyTorch) push the commit to main and close the PR with a "Merged" label.
+  const labels = isRec(node.labels) && Array.isArray(node.labels.nodes) ? node.labels.nodes : [];
+  const landed = state === "CLOSED" && labels.some((l) => isRec(l) && l.name === "Merged");
 
   return {
     repo: fields.repo!,
@@ -33,9 +36,9 @@ function mapPullRequest(node: unknown): PullRequest | null {
     number: node.number,
     title: fields.title!,
     url: fields.url!,
-    state,
+    state: landed ? "MERGED" : state,
     createdAt: fields.createdAt!,
-    mergedAt: str(node.mergedAt),
+    mergedAt: landed ? str(node.closedAt) : str(node.mergedAt),
   };
 }
 

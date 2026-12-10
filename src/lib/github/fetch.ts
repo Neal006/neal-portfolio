@@ -37,7 +37,7 @@ const PROFILE_QUERY = `query($login:String!){ user(login:$login){
 
 const PR_QUERY = `query($q:String!, $after:String){ search(query:$q, type:ISSUE, first:${PAGE_SIZE}, after:$after){
   pageInfo{ hasNextPage endCursor }
-  nodes{ ... on PullRequest{ number title url state createdAt mergedAt
+  nodes{ ... on PullRequest{ number title url state createdAt mergedAt closedAt labels(first:20){ nodes{ name } }
     repository{ nameWithOwner isPrivate stargazerCount owner{ login avatarUrl } } } }
 }}`;
 
