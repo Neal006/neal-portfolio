@@ -31,7 +31,7 @@ export default function Contact({ syncedAt }: { syncedAt: string }) {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%]"
-        style={{ background: "radial-gradient(60% 70% at 50% 100%, rgba(255,91,35,0.22), transparent 70%)" }}
+        style={{ background: "radial-gradient(60% 70% at 50% 100%, rgba(32,48,154,0.10), transparent 70%)" }}
       />
       <div className="wrap">
         <Reveal className="mb-10 flex items-center gap-4">
@@ -54,12 +54,12 @@ export default function Contact({ syncedAt }: { syncedAt: string }) {
           <Reveal delay={0.1}>
             <MagneticButton
               onClick={copyEmail}
-              className="group flex max-w-full items-center gap-3 rounded-full bg-[var(--text)] px-5 py-4 text-black transition-colors hover:bg-[var(--ember)] sm:gap-4 sm:px-7 sm:py-5"
+              className="group flex max-w-full items-center gap-3 rounded-full bg-[var(--text)] px-5 py-4 text-white transition-colors hover:bg-[var(--ember)] sm:gap-4 sm:px-7 sm:py-5"
             >
               <span className="min-w-0 text-[0.9rem] font-medium [overflow-wrap:anywhere] tracking-[-0.02em] sm:text-lg md:text-xl" aria-live="polite">
                 {copied ? "Copied to clipboard ✓" : personal.email}
               </span>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-[var(--text)] sm:h-9 sm:w-9">↗</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[var(--text)] sm:h-9 sm:w-9">↗</span>
             </MagneticButton>
           </Reveal>
         </div>

@@ -11,7 +11,7 @@ export default function Experience() {
           label="Experience"
           title="Where I've"
           accent="worked."
-          aside="Three remote internships, one theme: own the thing end to end and leave it faster, safer and in production."
+          aside="Internships and team roles, one theme: own the thing end to end and leave it faster, safer and in production."
         />
 
         <ol className="border-t border-[var(--border)]">
@@ -22,7 +22,7 @@ export default function Experience() {
                   <span className="eyebrow !text-[var(--text)]">{job.period}</span>
                   <span className="eyebrow">{job.location}</span>
                   {job.current && (
-                    <span className="mt-1 inline-flex items-center gap-2 eyebrow !text-[#3ddc84]">
+                    <span className="mt-1 inline-flex items-center gap-2 eyebrow !text-[#15803d]">
                       <span className="pulse-dot" /> Now
                     </span>
                   )}

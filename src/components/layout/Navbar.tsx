@@ -71,7 +71,7 @@ export default function Navbar() {
             : "border-transparent bg-transparent"
         }`}
       >
-        <div className={`wrap relative flex items-center justify-between text-[#eeece7] transition-[padding] duration-500 ${scrolled ? "py-3.5" : "py-5"}`}>
+        <div className={`wrap relative flex items-center justify-between text-[var(--text)] transition-[padding] duration-500 ${scrolled ? "py-3.5" : "py-5"}`}>
           <a href="#top" className="display -my-3 py-3 text-xl tracking-tight" aria-label="Back to top">
             N<span className="serif text-[var(--ember)]">D</span>
           </a>
@@ -89,7 +89,7 @@ export default function Navbar() {
               >
                 {LINKS.map((l, i) => (
                   <li key={l.href}>
-                    <a href={l.href} className="eyebrow link-u !text-[#eeece7]" data-cursor="hover">
+                    <a href={l.href} className="eyebrow link-u !text-[var(--text)]" data-cursor="hover">
                       <span className="opacity-50">0{i + 1}</span> {l.label}
                     </a>
                   </li>
@@ -104,14 +104,14 @@ export default function Navbar() {
               href={personal.resume}
               target="_blank"
               rel="noopener"
-              className={`eyebrow link-u hidden !text-[#eeece7] transition-[opacity,visibility] duration-300 sm:inline lg:[grid-area:slot] ${collapsed ? "lg:invisible lg:opacity-0" : ""}`}
+              className={`eyebrow link-u hidden !text-[var(--text)] transition-[opacity,visibility] duration-300 sm:inline lg:[grid-area:slot] ${collapsed ? "lg:invisible lg:opacity-0" : ""}`}
               data-cursor="hover"
             >
               Résumé ↗
             </a>
             <button
               type="button"
-              className={`-m-3 flex items-center gap-3 p-3 text-[#eeece7] transition-[opacity,visibility] duration-300 lg:[grid-area:slot] ${
+              className={`-m-3 flex items-center gap-3 p-3 text-[var(--text)] transition-[opacity,visibility] duration-300 lg:[grid-area:slot] ${
                 collapsed ? "" : "lg:invisible lg:opacity-0"
               }`}
               aria-expanded={open}
@@ -120,7 +120,7 @@ export default function Navbar() {
               data-cursor="hover"
               onClick={() => setOpen((o) => !o)}
             >
-              <span className="eyebrow hidden !text-[#eeece7] md:inline">{open ? "Close" : "Menu"}</span>
+              <span className="eyebrow hidden !text-[var(--text)] md:inline">{open ? "Close" : "Menu"}</span>
               <Hamburger open={open} />
             </button>
           </div>

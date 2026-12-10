@@ -1,4 +1,4 @@
-/* Resume content (public/proofs/Neal_Daftary_Resume.pdf, Oct 2026). */
+/* Resume content (public/proofs/Neal_Daftary_Resume.pdf, Oct 2026), updated Dec 2026 from LinkedIn. */
 import type { OssHighlight, Role } from "./types";
 
 export const personal = {
@@ -8,7 +8,7 @@ export const personal = {
   role: "Software & AI Engineer",
   location: "Ahmedabad, India",
   timezone: "Asia/Kolkata",
-  status: "SWE Intern @ Curriculo",
+  status: "AI SWE Intern @ Valencia Nutrition",
   pitch:
     "I build AI products end to end, from the model to the Kubernetes cluster, and fix the open-source libraries they run on.",
   email: "nealdaftary0405@gmail.com",
@@ -30,11 +30,38 @@ export const education = {
 
 export const experience: Role[] = [
   {
+    company: "Valencia Nutrition",
+    role: "AI SWE Intern",
+    period: "Dec 2026 – Present",
+    location: "Mumbai · On-site",
+    current: true,
+    points: [
+      "VNLS: built a deterministic, rule-based decision system spanning 4 engines (design, deployment, monitoring, reporting), backed by 57 backend tests.",
+      "Modelled policy as pure functions with constraint validation, state-machine workflows and gating logic; versioned snapshots trace every reported figure to its source records.",
+      "VAFFF: architected bare-metal C11 firmware for STM32 with a 1 kHz control loop, reaching 0.05° peak tracking error in simulation with O(1) work per 1 ms cycle.",
+      "Added finite state machines, closed-loop feedback and fail-safe fault handling on a hardware-independent core verified by 10 host-based tests.",
+    ],
+    stack: ["Python", "C11", "STM32", "State machines", "Embedded"],
+  },
+  {
+    company: "Team CON-SOL-E",
+    role: "AI Engineer, Core Team (since Oct 2026) · ML Engineer, Team B",
+    period: "Dec 2025 – Present",
+    location: "Ahmedabad · On-site",
+    current: true,
+    points: [
+      "Built a multi-defect segmentation system for car doors (scratch, pinhole, dust, rundown, environmental contamination), reaching 0.9444 mean Dice.",
+      "Compared DINOv2 + custom FPN U-Net decoder, DINO + XGBoost + Mask R-CNN/SAM, and YOLO + SAM architectures.",
+      "Collected a 3-door dataset on SpectraScan's XYZ gantry system and annotated it.",
+      "Built an orange-peel surface-defect detector with classical image processing, and an Optuna-tuned calibration method that measures hole diameter.",
+    ],
+    stack: ["PyTorch", "DINOv2", "SAM", "YOLO", "XGBoost", "OpenCV", "Optuna"],
+  },
+  {
     company: "Curriculo",
     role: "Software Engineering Intern",
-    period: "Aug 2026 – Present",
+    period: "Aug 2026 – Oct 2026",
     location: "Remote",
-    current: true,
     url: "https://curriculo.me/",
     points: [
       "Built real-time notifications that merge 5 event sources into a single SQL query.",
@@ -84,7 +111,21 @@ export const ossHighlights: OssHighlight[] = [
     project: "JAX Privacy",
     summary:
       "Migrated 9 modules off chex to optax.ArrayTree / jax.typing, raised the jax/jaxlib floor, and fixed CI type-checks and docs.",
-    prs: prs("google-deepmind/jax_privacy", [301, 304, 316, 321, 333]),
+    prs: prs("google-parfait/jax_privacy", [301, 304, 316, 321, 333]),
+  },
+  {
+    org: "Google DeepMind",
+    project: "MuJoCo",
+    summary:
+      "Made flexcomp meshes in included models resolve against meshdir, as <mesh> does, fixing a load failure open since issue #1834.",
+    prs: prs("google-deepmind/mujoco", [3899]),
+  },
+  {
+    org: "Meta",
+    project: "PyTorch",
+    summary:
+      "Landed on main: fixed the Tensor.size, Tensor.permute and torch.permute signatures in get_testing_overrides so inspect.signature matches the docs, with a regression test.",
+    prs: prs("pytorch/pytorch", [204277]),
   },
   {
     org: "Google DeepMind",

@@ -1,32 +1,33 @@
 @import "tailwindcss";
 
 /* ───────────────────────── Design tokens ─────────────────────────
-   Ink canvas · warm paper type · one ember accent.
+   White canvas · brand-blue ink (#20309A) · one red accent (#BB232B).
    Legacy names (--accent-y, --bg-card…) are kept for the blog + chatbot. */
 :root {
-  --bg: #0a0a0b;
-  --bg-card: #111113;
-  --bg-elevated: #18181b;
-  --text: #eeece7;
-  --text-muted: #8f8c86;
-  --text-faint: #5d5b57;
-  --border: rgba(238, 236, 231, 0.09);
-  --border-strong: rgba(238, 236, 231, 0.18);
+  --bg: #ffffff;
+  --bg-card: #f5f6fb;
+  --bg-elevated: #eceef8;
+  --text: #20309a;
+  --text-muted: #4b5594;
+  --text-faint: #6b73a8;
+  --border: rgba(32, 48, 154, 0.12);
+  --border-strong: rgba(32, 48, 154, 0.26);
 
-  --ember: #ff5b23;
-  --ember-soft: #ff8a5c;
-  --ember-glow: rgba(255, 91, 35, 0.35);
+  /* "ember" is the accent token name used across components; now brand red */
+  --ember: #bb232b;
+  --ember-soft: #d9454c;
+  --ember-glow: rgba(187, 35, 43, 0.28);
   --accent-y: var(--ember);
   --accent-g: var(--ember);
-  --accent-b: #8fb3ff;
-  --accent-p: #ffc66b;
+  --accent-b: #20309a;
+  --accent-p: #bb232b;
 
   /* contribution heat scale */
-  --heat-0: #161618;
-  --heat-1: #3b1a0f;
-  --heat-2: #7a2b12;
-  --heat-3: #c63f17;
-  --heat-4: #ff6a33;
+  --heat-0: #eef0f8;
+  --heat-1: #c9cef0;
+  --heat-2: #8e97d6;
+  --heat-3: #4b59b8;
+  --heat-4: #20309a;
 
   --font-display: var(--font-sans-tight), "Inter Tight", system-ui, sans-serif;
   --font-heading: var(--font-sans-tight), "Inter Tight", system-ui, sans-serif;
@@ -39,7 +40,7 @@
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 20px;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
@@ -63,7 +64,7 @@ body::after {
   inset: -50%;
   z-index: 9990;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
   animation: grain 0.9s steps(4) infinite;
@@ -76,7 +77,7 @@ body::after {
   100% { transform: translate(0, 0); }
 }
 
-::selection { background: var(--ember); color: #0a0a0b; }
+::selection { background: var(--ember); color: #fff; }
 ::-webkit-scrollbar { width: 3px; height: 3px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--ember); }
@@ -150,6 +151,21 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 }
 @keyframes pulse { to { transform: scale(3); opacity: 0; } }
 
+/* Brand-blue panel: re-points the tokens so anything inside reads white on blue.
+   Red fails contrast on this blue (1.7:1), so the accent becomes a light red tint here. */
+.theme-ink {
+  --bg: #20309a;
+  --bg-card: #20309a;
+  --bg-elevated: #2a3ba8;
+  --text: #ffffff;
+  --text-muted: #c9cef0;
+  --text-faint: #a9b0e6;
+  --border: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.3);
+  --ember: #ff9a9f;
+  color: var(--text);
+}
+
 /* Marquee */
 .marquee { display: flex; width: max-content; animation: marquee 38s linear infinite; }
 .marquee:hover { animation-play-state: paused; }
@@ -160,7 +176,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .heat[data-l="1"] { background: var(--heat-1); }
 .heat[data-l="2"] { background: var(--heat-2); }
 .heat[data-l="3"] { background: var(--heat-3); }
-.heat[data-l="4"] { background: var(--heat-4); box-shadow: 0 0 10px var(--ember-glow); }
+.heat[data-l="4"] { background: var(--heat-4); }
 
 /* Glow card border that follows the pointer (set --mx/--my in JS) */
 .glow-card { position: relative; isolation: isolate; }

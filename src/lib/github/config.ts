@@ -5,6 +5,7 @@ export const GITHUB_REVALIDATE_SECONDS = 6 * 60 * 60;
 /** Pretty names for GitHub orgs; unknown logins render as-is. */
 export const ORG_NAMES: Record<string, string> = {
   "google-deepmind": "Google DeepMind",
+  "google-parfait": "Google Parfait",
   huggingface: "Hugging Face",
   opencv: "OpenCV",
   anthropics: "Anthropic",
@@ -33,4 +34,9 @@ export const HIDDEN_ORGS: readonly string[] = [
   "bcherny",
   "xai-org",
   "nasa",
+  // own / team orgs, not upstream work
+  "OpenRivet",
+  "Mosaic-Labs-in",
+  "Doyen-Labs",
+  "alarcritty",
 ];

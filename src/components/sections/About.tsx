@@ -15,7 +15,7 @@ const CODE: Tok[][] = [
   [{ t: "k", v: "const " }, { t: "x", v: "neal" }, { t: "p", v: " = {" }],
   [{ t: "x", v: "  home: " }, { t: "s", v: '"Ahmedabad, IN"' }, { t: "p", v: "," }],
   [{ t: "x", v: "  studying: " }, { t: "s", v: '"CSE (AI & ML) @ Nirma"' }, { t: "p", v: "," }],
-  [{ t: "x", v: "  dayJob: " }, { t: "s", v: '"SWE intern @ Curriculo"' }, { t: "p", v: "," }],
+  [{ t: "x", v: "  dayJob: " }, { t: "s", v: '"AI SWE intern @ Valencia Nutrition"' }, { t: "p", v: "," }],
   [{ t: "x", v: "  learning: " }, { t: "p", v: "[" }, { t: "s", v: '"Rust"' }, { t: "p", v: ", " }, { t: "s", v: '"JAX"' }, { t: "p", v: "]," }],
   [{ t: "x", v: "  githubBio: " }, { t: "s", v: '"Fixing bugs!!!"' }, { t: "p", v: "," }],
   [{ t: "x", v: "  openTo: " }, { t: "p", v: "[" }, { t: "s", v: '"side quests"' }, { t: "p", v: ", " }, { t: "s", v: '"nerdy chats"' }, { t: "p", v: "]," }],
@@ -31,7 +31,7 @@ const TOK_COLOR: Record<Tok["t"], string> = {
 
 function CodeCard() {
   return (
-    <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-card)]">
+    <div className="theme-ink overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-card)]">
       <div className="flex items-center gap-2 border-b border-[var(--border)] px-4 py-3">
         <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
@@ -85,7 +85,7 @@ export default function About() {
               whileHover={{ rotate: 0, scale: 1.02 }}
               transition={{ type: "spring", stiffness: 200, damping: 16 }}
             >
-              <div className="aspect-square overflow-hidden rounded-[28px] border-[6px] border-[var(--text)] bg-[#141416] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
+              <div className="aspect-square overflow-hidden rounded-[28px] border-[6px] border-[var(--text)] bg-[#141416] shadow-[0_30px_80px_-20px_rgba(32,48,154,0.35)]">
                 <Image
                   src={personal.photo}
                   alt="A nerdy octopus in glasses typing code on a laptop at a late-night desk"
@@ -97,7 +97,7 @@ export default function About() {
               </div>
               <motion.span
                 aria-hidden
-                className="absolute -top-4 right-0 rotate-[10deg] rounded-full bg-[var(--ember)] px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider text-black shadow-lg sm:-right-5"
+                className="absolute -top-4 right-0 rotate-[10deg] rounded-full bg-[var(--ember)] px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider text-white shadow-lg sm:-right-5"
                 animate={{ rotate: [10, 4, 10] }}
                 transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
               >

@@ -1,5 +1,5 @@
 # AGENTS.md — Project Memory (auto-maintained)
-Last updated: 2026-10-08 | Sessions logged: 4
+Last updated: 2026-12-10 | Sessions logged: 5
 
 ## Identity
 Neal Daftary's personal portfolio (neal-daftary.vercel.app) — recruiters/engineers read it; content comes from the resume PDF + live GitHub (Neal006).
@@ -11,7 +11,7 @@ Next.js 16 (App Router, Turbopack, React Compiler) · React 19 · TS · Tailwind
 - refresh GitHub snapshot: `npm run sync:github` (uses GITHUB_TOKEN or `gh auth token`)
 
 ## Current State & Focus
-- v2 redesign shipped on branch `worktree-portfolio-v2` (Oct 2026): dark-only ember theme, WebGL hero, 6 numbered sections.
+- Dec 2026: light brand theme (white, #20309A ink, #BB232B accent; .theme-ink = blue panel), WebGL hero, 6 numbered sections. Prod deploys from `main` via Vercel Git (nealdaftary.live).
 - Works: build, 28 unit tests, 0px overflow + nothing past viewport at 320/360/390/430/768/1440 (touch QA), no console errors. Live in prod at neal-daftary.vercel.app (deployed from this branch; PR #1 not merged).
 - One pre-existing lint warning in src/app/api/chat/route.ts (unused errText). Blog pages still use old copy/styles via CSS vars.
 - Preloader is hidden pre-paint via html[data-intro-seen] (inline script in layout.tsx); Navbar renders outside <main> so the mobile menu can inert it.

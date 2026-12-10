@@ -106,7 +106,7 @@ export default function ProjectIndex() {
              
               aria-pressed={filter === f}
               onClick={() => { setFilter(f); setOpenSlug(null); }}
-              className={`chip transition-colors ${filter === f ? "!border-[var(--ember)] !bg-[var(--ember)] !text-black" : "hover:!text-[var(--text)]"}`}
+              className={`chip transition-colors ${filter === f ? "!border-[var(--ember)] !bg-[var(--ember)] !text-white" : "hover:!text-[var(--text)]"}`}
             >
               {f} <span className="opacity-60">{counts.get(f) ?? 0}</span>
             </button>

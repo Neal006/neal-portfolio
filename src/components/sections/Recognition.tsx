@@ -15,7 +15,7 @@ export default function Recognition() {
               target="_blank"
               rel="noopener"
               data-cursor-label="Read"
-              className="group relative flex h-full flex-col justify-between gap-12 overflow-hidden rounded-[var(--radius-lg)] bg-[var(--ember)] p-8 text-black md:p-12"
+              className="group relative flex h-full flex-col justify-between gap-12 overflow-hidden rounded-[var(--radius-lg)] bg-[var(--ember)] p-8 text-white md:p-12"
             >
               <div className="flex items-start justify-between gap-6">
                 <div>

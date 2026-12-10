@@ -40,6 +40,13 @@ describe("mapPullRequests", () => {
     expect(mapPullRequests([priv])).toEqual([]);
   });
 
+  test("counts a closed PR labelled Merged (bot-landed, e.g. PyTorch) as merged at close time", () => {
+    const landed = prNode({ state: "CLOSED", mergedAt: null, closedAt: "2026-11-15T00:00:00Z", labels: { nodes: [{ name: "Merged" }] } });
+    expect(mapPullRequests([landed])[0]).toMatchObject({ state: "MERGED", mergedAt: "2026-11-15T00:00:00Z" });
+    const rejected = prNode({ state: "CLOSED", mergedAt: null, closedAt: "2026-11-15T00:00:00Z", labels: { nodes: [] } });
+    expect(mapPullRequests([rejected])[0]).toMatchObject({ state: "CLOSED", mergedAt: null });
+  });
+
   test("drops malformed nodes instead of throwing", () => {
     expect(mapPullRequests([null, {}, { number: "x" }, prNode({ state: "WEIRD" })])).toEqual([]);
   });

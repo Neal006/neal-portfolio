@@ -158,7 +158,7 @@ export default function GithubActivity({ years, stats, languages, syncedAt, live
                  
                   aria-pressed={y.year === year.year}
                   onClick={() => setSelected(y.year)}
-                  className={`chip !px-4 !py-2 transition-colors ${y.year === year.year ? "!border-[var(--ember)] !bg-[var(--ember)] !text-black" : "hover:!text-[var(--text)]"}`}
+                  className={`chip !px-4 !py-2 transition-colors ${y.year === year.year ? "!border-[var(--ember)] !bg-[var(--ember)] !text-white" : "hover:!text-[var(--text)]"}`}
                 >
                   {y.year}
                 </button>
