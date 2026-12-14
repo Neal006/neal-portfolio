@@ -28,7 +28,6 @@ export const HIDDEN_ORGS: readonly string[] = [
   "Priyanshu-byte-coder",
   "trh-ds",
   "curriculo-tech",
-  "agentscope-ai",
   "langchain-ai",
   "Project-HAMi",
   "bcherny",

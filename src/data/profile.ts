@@ -148,6 +148,13 @@ export const ossHighlights: OssHighlight[] = [
     prs: prs("opencv/opencv", [29676, 29677, 29679, 29681]),
   },
   {
+    org: "Alibaba",
+    project: "AgentScope",
+    summary:
+      "Filled in the empty on_acting middleware test suite: 5 tests covering short-circuiting, onion-chain order, background-task safety and the tool/agent-state boundary.",
+    prs: prs("agentscope-ai/agentscope", [1760]),
+  },
+  {
     org: "Anthropic",
     project: "Claude Code Action",
     summary: "Restored tool-result text dropped from job summaries and fixed bot-actor comment filters.",
