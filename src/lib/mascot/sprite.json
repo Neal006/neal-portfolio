@@ -1,0 +1,60 @@
+{
+ "head": [
+  ".........kkkkkk.........",
+  ".......kkkkkkkkkkk......",
+  ".....kkkKKKkkkkkkkk.....",
+  "....kkkKKkkkkKKkkkkk....",
+  "....kkkkkkkkkkkkkkkk....",
+  ".....kkkksssskkkkkk.....",
+  ".....kksssssssssskk.....",
+  ".....kskkkksskkkksk.....",
+  ".....kgggggssgggggk.....",
+  ".....sglklgggglklgs.....",
+  ".....sglllgssglllgs.....",
+  ".....ssgggsSSsgggss.....",
+  "......sssssSSsssss......",
+  ".....kssmwwwwwwmssk.....",
+  ".....ksssSmmmmSsssk.....",
+  ".......SssssssssS.......",
+  "..........SSSS.........."
+ ],
+ "blinkRow": [
+  9,
+  ".....sgkkkggggkkkgs....."
+ ],
+ "torso": [
+  "....jjjjjttSSttjjjjj....",
+  "...jjjjjJjttttjJjjjjj...",
+  "...jJjjjJjttttjJjjjJj...",
+  "...jJjjjjJjttjJjjjjJj...",
+  "...jJjjjjjJttJjjjjjJj...",
+  "...jJjjjjjjJJjjjjjjJj...",
+  "...jJjjjjjjJtjjjjjjJj...",
+  "...ssjjJJjjJjjjJJjjss...",
+  "...ssjjjjjjJjjjjjjjss..."
+ ],
+ "stand": [
+  "......pppppppppppp......",
+  "......ppppp.Pppppp......",
+  "......ppppP..Ppppp......",
+  "......pppp....pppp......",
+  "......pppp....pppp......",
+  ".....bbbbb....bbbbb....."
+ ],
+ "walkA": [
+  "......pppppppppppp......",
+  "......ppppp.Pppppp......",
+  "......ppppP..Ppppp......",
+  "......pppp....pppp......",
+  ".....bbbbb....pppp......",
+  "..............bbbbb....."
+ ],
+ "walkB": [
+  "......pppppppppppp......",
+  "......ppppp.Pppppp......",
+  "......ppppP..Ppppp......",
+  "......pppp....pppp......",
+  "......pppp....bbbbb.....",
+  ".....bbbbb.............."
+ ]
+}

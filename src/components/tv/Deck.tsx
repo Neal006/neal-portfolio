@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { reportProgress } from "@/lib/mascot/progress";
 import Rv from "./Rv";
 import TvFooter from "./TvFooter";
 
@@ -28,6 +29,7 @@ export default function Deck({ tapes }: { tapes: Tape[] }) {
   const wheel = useRef({ acc: 0, at: 0 });
 
   const go = (d: number) => setActive((a) => (a + d + n) % n);
+  useEffect(() => reportProgress(active, n), [active, n]);
   const play = () => {
     if (open) return;
     setOpen(true);

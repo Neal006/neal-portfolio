@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { reportProgress } from "@/lib/mascot/progress";
 import { monthLabel } from "@/lib/timeline";
 import { useFit } from "./useFit";
 
@@ -26,6 +27,7 @@ export default function Vcr({ reels }: { reels: Reel[] }) {
   const fit = useFit<HTMLDivElement>(10, 21);
   const downX = useRef<number | null>(null);
   const r = reels[i];
+  useEffect(() => reportProgress(i, n), [i, n]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

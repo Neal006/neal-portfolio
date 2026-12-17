@@ -1,5 +1,6 @@
 "use client";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { reportProgress } from "@/lib/mascot/progress";
 
 export interface Station {
   org: string;
@@ -24,6 +25,7 @@ export default function Tuner({ stations, merged, orgs }: { stations: Station[];
   const s = stations[near];
   const locked = lock > 0.5;
   const mhz = (88 + pos * 0.02).toFixed(1);
+  useEffect(() => reportProgress(pos, MAX + 1), [pos]);
 
   const step = (dir: 1 | -1) => {
     const idx = dir > 0 ? stations.findIndex((_, i) => at(i) > pos + 1) : stations.map((_, i) => i).reverse().find((i) => at(i) < pos - 1);

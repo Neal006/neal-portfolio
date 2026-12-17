@@ -3,6 +3,7 @@ import { Inter_Tight, JetBrains_Mono, VT323 } from "next/font/google";
 import Script from "next/script";
 import { personal, publication } from "@/data/profile";
 import Loader from "@/components/tv/Loader";
+import Mascot from "@/components/tv/Mascot";
 import TvHeader from "@/components/tv/TvHeader";
 import "./globals.css";
 
@@ -160,6 +161,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <TvHeader />
+        <Mascot />
         <div className="crt" aria-hidden="true">
           <div className="crt-lines" />
           <div className="crt-grain" />

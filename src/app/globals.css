@@ -13,7 +13,8 @@
   --edge: clamp(16px, 2.4vw, 40px);
   --ui: clamp(12px, 0.93vw, 16px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --tw: min(58vw, 105vh * 0.9, 780px); /* tape width */
+  --tw: min(58vw, 82vh, 780px); /* tape width */
+  --mh: 68px; /* mascot height: 2px per sprite pixel */
   --th: calc(var(--tw) * 0.54);
 
   --font-sans: var(--font-sans-tight), "Inter Tight", system-ui, sans-serif;
@@ -144,7 +145,8 @@ html:has(.loader:not([data-done])) { --base: 1.7s; }
 }
 .head > *, .foot > * { pointer-events: auto; }
 .head { top: calc(var(--edge) * 0.8 + 1vmin); }
-.foot { bottom: calc(var(--edge) * 0.8 + 1vmin); align-items: end; }
+.foot { bottom: calc(var(--edge) * 0.8 + 1vmin); display: flex; align-items: flex-end; gap: clamp(16px, 3.2vw, 56px); }
+.foot-src { max-width: 36vw; }
 .logo { grid-column: 1 / 4; display: flex; flex-direction: column; gap: 8px; width: max-content; }
 .logo-mark { font-family: var(--font-bit); font-size: clamp(30px, 2.6vw, 44px); line-height: 0.8; letter-spacing: 0.04em; }
 .logo-rule { display: block; height: 6px; width: 100%; background: repeating-linear-gradient(to bottom, var(--ink) 0 1px, transparent 1px 3px); }
@@ -164,7 +166,7 @@ html:has(.loader:not([data-done])) { --base: 1.7s; }
   .counter { grid-column: 5 / 9; } .home { display: none; }
   .nav { grid-column: 6 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 8px; }
   .counter { display: none; }
-  .foot-time { grid-column: 1 / 5; } .foot-bw { grid-column: 5 / 9; } .foot-src { display: none; } .foot-mail { grid-column: 9 / 13; }
+  .foot-src { display: none; }
 }
 
 @media (max-width: 360px) { .head.ui { font-size: 11px; } }
@@ -173,7 +175,7 @@ html:has(.loader:not([data-done])) { --base: 1.7s; }
 .deck { position: fixed; inset: 0; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .deck:active { cursor: grabbing; }
 .stage {
-  position: absolute; left: 50%; top: 44%; width: 0; height: 0; perspective: 1500px; perspective-origin: 50% 40%;
+  position: absolute; left: 50%; top: 42%; width: 0; height: 0; perspective: 1500px; perspective-origin: 50% 40%;
 }
 .tape {
   --step: calc(var(--tw) * 0.5);
@@ -208,7 +210,7 @@ html:has(.loader:not([data-done])) { --base: 1.7s; }
 .tape-bars { position: absolute; left: 6%; right: 6%; bottom: 2%; height: 2.6%; background: repeating-linear-gradient(to right, #444 0 2px, transparent 2px 6px); opacity: 0.6; }
 
 .caption {
-  position: fixed; left: 50%; translate: -50% 0; bottom: calc(var(--edge) * 0.8 + 1vmin + 52px); width: min(32em, 86vw); z-index: 10;
+  position: fixed; left: 50%; translate: -50% 0; bottom: calc(var(--edge) * 0.8 + 1vmin + var(--mh) + 8px); width: min(32em, 86vw); z-index: 10;
   display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; pointer-events: none;
 }
 .caption-name { font-size: clamp(26px, 3.1vw, 52px); font-weight: 600; letter-spacing: -0.035em; line-height: 0.95; pointer-events: auto; }
@@ -229,6 +231,31 @@ html:has(.loader:not([data-done])) { --base: 1.7s; }
   .caption { bottom: calc(var(--edge) * 0.8 + 1vmin + 40px); top: auto; }
   .caption-desc, .caption-tag, .hint { display: none; }
 }
+
+/* ───────────── Mascot (components/tv/Mascot.tsx) ───────────── */
+@media (min-width: 1100px) and (min-height: 700px) { :root { --mh: 102px; } } /* 3px per sprite pixel */
+@media (max-width: 700px), (max-height: 620px) { :root { --mh: 51px; } }
+@media (max-height: 520px) { :root { --mh: 34px; } }
+.mascot {
+  position: fixed; left: 0; bottom: calc(var(--edge) * 0.8 + 1vmin - 6px); height: var(--mh); aspect-ratio: 26 / 34;
+  z-index: 46; pointer-events: none; will-change: transform;
+}
+.mascot svg { display: block; width: 100%; height: 100%; }
+.mascot svg > g { display: none; }
+.mascot[data-frame="idle"] g[data-f="idle"], .mascot[data-frame="blink"] g[data-f="blink"], .mascot[data-frame="walkA"] g[data-f="walkA"],
+.mascot[data-frame="walkB"] g[data-f="walkB"], .mascot[data-frame="wave"] g[data-f="wave"] { display: inline; }
+.mascot.hop svg { animation: hop 0.45s var(--ease); }
+@keyframes hop { 40% { transform: translateY(-14px); } }
+.mascot-say {
+  position: absolute; bottom: calc(100% + 6px); left: 0; width: max-content; max-width: min(240px, 62vw); background: var(--ink); color: #111;
+  font: 400 18px/1 var(--font-bit); padding: 6px 9px; border-radius: 3px; box-shadow: 3px 3px 0 #000; opacity: 0; transition: opacity 0.25s;
+}
+.mascot[data-side="right"] .mascot-say { left: auto; right: 0; }
+.mascot-say[data-on] { opacity: 1; }
+/* scrolling pages: copy fades out under his feet instead of running behind him */
+.mascot-floor { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--mh) + 28px); z-index: 39; pointer-events: none; background: linear-gradient(transparent, var(--bg) 75%); }
+html:has(.deck, .fit) .mascot-floor { display: none; }
+@media (prefers-reduced-motion: reduce) { .mascot.hop svg { animation: none; } .mascot-say { transition: none; } }
 
 /* ───────────── Inner pages (work + profile) ───────────── */
 /* scrolling pages: header scrolls away, footer sits at the end of the page (nothing fixed over the copy) */
@@ -285,7 +312,7 @@ html:has(.fit), html:has(.fit) body { overflow: hidden; height: 100%; }
 html:has(.fit) .foot { position: fixed; bottom: calc(var(--edge) * 0.8 + 1vmin); padding-block: 0; }
 .fit {
   --top: 128px;
-  position: fixed; left: 0; right: 0; top: var(--top); bottom: calc(var(--edge) * 0.8 + 1vmin + 30px);
+  position: fixed; left: 0; right: 0; top: var(--top); bottom: calc(var(--edge) * 0.8 + 1vmin + var(--mh) - 4px);
   padding-inline: calc(var(--edge) + 1vmin); display: flex; flex-direction: column; align-items: center; gap: 10px;
 }
 .fit > .kicker { align-self: flex-start; font-weight: 400; margin: 0; }

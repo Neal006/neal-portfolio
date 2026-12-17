@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { reportProgress } from "@/lib/mascot/progress";
 import { useFit } from "./useFit";
 
 export interface TtPage {
@@ -25,6 +26,7 @@ export default function Teletext({ pages }: { pages: TtPage[] }) {
   const n = pages.length;
   const go = (k: number) => setI(((k % n) + n) % n);
   const screen = useFit<HTMLDivElement>(10, 30);
+  useEffect(() => reportProgress(i, n), [i, n]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

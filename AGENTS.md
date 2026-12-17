@@ -22,6 +22,7 @@ Dec 2026: "VHS / CRT" makeover. The whole site is a dark CRT screen: scanlines, 
 - One-screen pages (`main.fit`): profile and experience never scroll. `components/tv/useFit.ts` picks the largest font size at which the screen's content fits; size their content in em/ch.
 - `/open-source` tuner: `Tuner.tsx`, `ossHighlights` as radio stations; drag, tap, arrows or chips; static between stations. Merged PR and org counts come from `getGithubData()` (ISR 6h).
 - `/contact` TV remote: `Remote.tsx` (1 to 4 pick, Enter opens, C copies the email).
+- Mascot "mini Neal": `components/tv/Mascot.tsx` in the root layout (persists across pages). Pixel art in `lib/mascot/sprite.json` + `frames.ts` (tested). Walks the strip right of the footer links: toward the mouse or tap, with scroll, and on `nd:progress` events (`lib/mascot/progress.ts`, fired by Deck, Teletext, Vcr, Tuner). Waves and shows a one-line hint per page (hidden on any click, key or scroll). `pointer-events: none`, so it never takes a click. Height is `--mh`; layouts reserve that room.
 - `/blog/*`: three posts; layout only sets the reading column.
 - `components/tv`: Rv (line reveal), Loader (CSS-only count), TvHeader (counter, four-section nav), TvFooter (IST clock, B&W, Source when the page has one, Email).
 - Data: `src/data/profile.ts` (resume), `projects.ts` (OVERRIDES + FEATURED over `projects.generated.ts`), `src/lib/github/*` + `scripts/sync-github.ts`.
@@ -50,6 +51,7 @@ Headless Chromium at 320, 360, 390, 430, 667x375, 844x390, 768, 1024, 1280, 1440
 Production deploys from `main` via Vercel Git. GITHUB_TOKEN in Vercel is only needed for `sync:github` style live data.
 
 ## Changelog
+2026-12-17 | Pixel mascot that follows the visitor | Mascot, lib/mascot, layout, globals.css (footer is now a left-grouped flex row) | 0 covered content at 12 sizes
 2026-12-17 | Review round: teletext fits one screen, Paper channel split from Awards, programme guide replaced by VCR | Teletext, Vcr, useFit, globals.css | fit check: 0 scroll at 11 sizes, smallest text about 12px
 2026-12-17 | Section pages: teletext, programme guide, tuner, remote | app/{profile,experience,open-source,contact}, components/tv, lib/timeline | fixed #47710 listed as a PR (it is an issue) and wrong OG domain
 2026-12-17 | VHS/CRT makeover, chatbot removed | layout, globals.css, components/tv, page, work, profile, blog layout | old sections, Navbar, Preloader, Lenis, chat API deleted
