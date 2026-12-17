@@ -17,7 +17,8 @@ export const personal = {
   linkedinUrl: "https://www.linkedin.com/in/neal-daftary-45743731a/",
   resume: "/proofs/Neal_Daftary_Resume.pdf",
   site: "https://neal-daftary.vercel.app",
-  photo: "/images/avatar.jpg",
+  photo: "/images/neal.jpg",
+  photoFace: "/images/neal-face.jpg",
 };
 
 export const education = {
@@ -107,6 +108,20 @@ const prs = (repo: string, nums: number[]) =>
 /** Hand-written context for the headline upstream contributions. */
 export const ossHighlights: OssHighlight[] = [
   {
+    org: "Meta",
+    project: "PyTorch",
+    summary:
+      "Landed on main: fixed the Tensor.size, Tensor.permute and torch.permute signatures in get_testing_overrides so inspect.signature matches the docs, with a regression test.",
+    prs: prs("pytorch/pytorch", [204277]),
+  },
+  {
+    org: "Rensselaer (RPI)",
+    project: "Submitty",
+    summary:
+      "Fixed arrow keys in TA grading text boxes: they now move the cursor instead of jumping cells, reusing the existing typing mode, with two Cypress tests that fail on main.",
+    prs: prs("Submitty/Submitty", [13792]),
+  },
+  {
     org: "Google DeepMind",
     project: "JAX Privacy",
     summary:
@@ -121,11 +136,17 @@ export const ossHighlights: OssHighlight[] = [
     prs: prs("google-deepmind/mujoco", [3899]),
   },
   {
-    org: "Meta",
-    project: "PyTorch",
+    org: "Google",
+    project: "Gemini CLI",
     summary:
-      "Landed on main: fixed the Tensor.size, Tensor.permute and torch.permute signatures in get_testing_overrides so inspect.signature matches the docs, with a regression test.",
-    prs: prs("pytorch/pytorch", [204277]),
+      "Moved error reports, which hold the full chat history, out of the world-readable system temp dir into a 0700 user directory, with 7-day cleanup.",
+    prs: prs("google-gemini/gemini-cli", [30088]),
+  },
+  {
+    org: "Hugging Face",
+    project: "Transformers",
+    summary: "Fixed an ImportError that broke model exporters on torch < 2.8 in a 150k★ repo.",
+    prs: prs("huggingface/transformers", [47710, 47711]),
   },
   {
     org: "Google DeepMind",
@@ -133,12 +154,6 @@ export const ossHighlights: OssHighlight[] = [
     summary:
       "Rebuilt the Plotly animation slider: 2.5× faster render and a 76% smaller payload, closing an issue open since 2024.",
     prs: prs("google-deepmind/torax", [2318]),
-  },
-  {
-    org: "Hugging Face",
-    project: "Transformers",
-    summary: "Fixed an ImportError that broke model exporters on torch < 2.8 in a 150k★ repo.",
-    prs: prs("huggingface/transformers", [47710, 47711]),
   },
   {
     org: "OpenCV",

@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
-import { MotionConfig } from "framer-motion";
+import { Inter_Tight, JetBrains_Mono, VT323 } from "next/font/google";
 import Script from "next/script";
-import LenisWrapper from "@/components/layout/LenisWrapper";
-import ClientShell from "@/components/layout/ClientShell";
 import { personal, publication } from "@/data/profile";
+import Loader from "@/components/tv/Loader";
+import TvHeader from "@/components/tv/TvHeader";
 import "./globals.css";
 
 /* ── Self-hosted fonts via next/font ── */
@@ -14,19 +13,13 @@ const interTight = Inter_Tight({
   variable: "--font-sans-tight",
   display: "swap",
 });
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-instrument",
-  display: "swap",
-});
 const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
   subsets: ["latin"],
   variable: "--font-jetbrains",
   display: "swap",
 });
+const vt323 = VT323({ weight: "400", subsets: ["latin"], variable: "--font-vt", display: "swap" });
 
 const SEO = {
   title: "Neal Daftary | Software & AI Engineer · Open-Source Contributor",
@@ -40,8 +33,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#ffffff",
-  colorScheme: "light",
+  themeColor: "#0e0e0e",
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
@@ -147,21 +140,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      data-theme="light"
-      suppressHydrationWarning /* data-intro-seen is set by the pre-paint script below */
-      className={`${interTight.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning /* data-bw is restored by the pre-paint script below */
+      className={`${interTight.variable} ${jetbrainsMono.variable} ${vt323.variable}`}
     >
       <head>
-        {/* Pre-paint: hide the preloader for returning / reduced-motion visitors before first paint */}
+        {/* Pre-paint: restore the B&W switch before first paint */}
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              "try{if(sessionStorage.getItem('nd-intro-seen')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-intro-seen','')}catch(e){}",
+            __html: "try{if(localStorage.getItem('nd-bw')==='1')document.documentElement.setAttribute('data-bw','')}catch(e){}",
           }}
         />
-        <noscript>
-          <style>{".preloader{display:none!important}"}</style>
-        </noscript>
         <Script
           id="json-ld"
           type="application/ld+json"
@@ -170,11 +158,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <ClientShell />
-        {/* All Framer Motion animations respect prefers-reduced-motion */}
-        <MotionConfig reducedMotion="user">
-          <LenisWrapper>{children}</LenisWrapper>
-        </MotionConfig>
+        {children}
+        <TvHeader />
+        <div className="crt" aria-hidden="true">
+          <div className="crt-lines" />
+          <div className="crt-grain" />
+          <div className="crt-roll" />
+        </div>
+        <div className="glass" aria-hidden="true" />
+        <Loader />
       </body>
     </html>
   );

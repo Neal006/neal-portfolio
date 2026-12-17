@@ -33,12 +33,25 @@ const OVERRIDES: Record<string, Partial<Project>> = {
     metric: { value: "1/21", label: "the tokens at 100% recall" },
   },
   noonshift: { metric: { value: "−69%", label: "CO₂ on 36 real charging sessions" } },
+  "navkaar-ai": {
+    title: "Navkaar AI",
+    tagline: "WhatsApp AI agents for Shopify D2C brands: cart recovery, customer support and broadcasts.",
+    highlights: [
+      "Monorepo: Next.js 14 dashboard, BullMQ workers on Railway, shared db/ai/queue packages",
+      "Claude Sonnet with a GPT-4o-mini fallback behind one prompt package",
+      "Supabase Postgres with row-level security, Shopify OAuth + App Bridge",
+      "Tiered plans from free to agency, metered by WhatsApp messages",
+    ],
+  },
+  agentsales: { metric: { value: "5", label: "agents, one human approval" } },
+  "ledgerops-platform": { metric: { value: "2", label: "regulated regions, separate stacks" } },
   "lumin-ai": {
+    title: "Lumin.AI",
     award: "Winner · HACKaMINeD 2026",
     metric: { value: "0%", label: "hallucination across 27 ablations" },
   },
   spectrascan: {
-    title: "SpectraScan",
+    title: "Spectra Scan",
     tagline: "Industrial paint-defect vision system: DINOv2 segmentation wired to a PLC.",
     award: "National Rank 4 · Mitsubishi Electric Cup 2026",
     metric: { value: "#4", label: "nationally, factory automation" },
@@ -49,18 +62,20 @@ const OVERRIDES: Record<string, Partial<Project>> = {
     description:
       "Built at 8xSports: YOLOv8 crops the jersey, DINOv2 embeds it, and a FAISS index finds visually similar designs across a 15,000+ image catalogue, GPU-accelerated with CUDA.",
   },
-  "entity-resolution": { title: "Entity Resolution @ Amazon ML Challenge" },
+  "entity-resolution": {
+    title: "Entity Resolution @ Amazon ML Challenge",
+    metric: { value: "~30", label: "pair features per candidate" },
+  },
 };
 
+/* The only projects shown on the site, in this order. */
 const FEATURED = [
-  "minutes",
-  "helioops",
-  "mcptail",
-  "memorylens",
-  "noonshift",
-  "lumin-ai",
+  "navkaar-ai",
   "spectrascan",
-  "fashion-retrieval",
+  "lumin-ai",
+  "entity-resolution",
+  "agentsales",
+  "ledgerops-platform",
 ] as const;
 
 export const projects: Project[] = repoProjects

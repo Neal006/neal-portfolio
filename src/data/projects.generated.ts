@@ -4,6 +4,44 @@ import type { Project } from "./types";
 
 export const repoProjects: Project[] = [
   {
+    "slug": "agentsales",
+    "title": "AgentSales",
+    "tagline": "Five AI agents that work as one B2B sales crew, with a human approving every message",
+    "description": "A multi-agent sales product: Scout finds leads, Waggle writes outreach, Antenna reads replies, Comb books meetings and Keeper runs the pipeline. A person approves every message before it goes out. FastAPI backend with a scheduler and chat console; with no API keys it runs a safe demo mode on sample companies and demo mailboxes that never send real email.",
+    "highlights": [
+      "Five specialised agents with human approval on every outbound message",
+      "Demo mode with no keys: rule-based writing and labelling, mailboxes that never send",
+      "FastAPI + Postgres 16 behind Caddy via docker compose; optional email verifier",
+      "19 tests; each part switches from demo to live by adding its keys"
+    ],
+    "stack": ["Python", "FastAPI", "Multi-agent", "PostgreSQL", "Docker", "Caddy"],
+    "category": "LLMs & Agents",
+    "year": 2026,
+    "repo": null,
+    "homepage": null,
+    "private": true,
+    "weight": 5
+  },
+  {
+    "slug": "ledgerops-platform",
+    "title": "LedgerOps Platform",
+    "tagline": "Platform engineering for a multi-region, regulated fintech ledger on AWS",
+    "description": "Everything needed to take a double-entry ledger from pull request to production on AWS and know it is healthy: two regulated books (India in ap-south-1, UAE in me-central-1) as separate stacks, GitHub Actions CI/CD with OIDC, migration safety, Terraform for the whole platform, and SLO-based observability.",
+    "highlights": [
+      "Two jurisdictions as fully separate stacks with in-region backups",
+      "OIDC to AWS (no stored keys), build-once/promote-everywhere images, one-command rollback",
+      "Advisory-locked migrator, expand/contract enforced in CI, migrations before rollout",
+      "Terraform for VPC, ECS Fargate, RDS + RDS Proxy, EventBridge; SLO burn-rate alerts"
+    ],
+    "stack": ["Terraform", "AWS ECS Fargate", "RDS Postgres", "GitHub Actions", "TypeScript", "Python", "Prometheus"],
+    "category": "Systems",
+    "year": 2026,
+    "repo": "https://github.com/Neal006/ledgerops-platform",
+    "homepage": null,
+    "private": false,
+    "weight": 5
+  },
+  {
     "slug": "mcptail",
     "title": "mcptail",
     "tagline": "Passive wiretap, token attribution and replay for MCP servers, one command",

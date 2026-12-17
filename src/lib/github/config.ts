@@ -6,7 +6,9 @@ export const GITHUB_REVALIDATE_SECONDS = 6 * 60 * 60;
 export const ORG_NAMES: Record<string, string> = {
   "google-deepmind": "Google DeepMind",
   "google-parfait": "Google Parfait",
+  "google-gemini": "Google Gemini",
   huggingface: "Hugging Face",
+  Submitty: "Submitty (RPI)",
   opencv: "OpenCV",
   anthropics: "Anthropic",
   cloudflare: "Cloudflare",
@@ -26,6 +28,7 @@ export const orgName = (login: string): string => ORG_NAMES[login] ?? login;
 /** Orgs left out of the open-source section (PR timeline, leaderboard, counts). */
 export const HIDDEN_ORGS: readonly string[] = [
   "Priyanshu-byte-coder",
+  "Mitanshp5",
   "trh-ds",
   "curriculo-tech",
   "langchain-ai",
