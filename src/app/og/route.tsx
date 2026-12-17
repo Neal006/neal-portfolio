@@ -17,16 +17,16 @@ export async function GET(req: NextRequest) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#F4F1EC",
+          background: "#0E0E0E",
           padding: "72px 80px",
           fontFamily: "system-ui, sans-serif",
         }}
       >
         {/* Top accent bar */}
         <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-          <div style={{ width: "40px", height: "3px", background: "#C2410C" }} />
-          <span style={{ fontSize: "18px", color: "#6B665E", letterSpacing: "4px", textTransform: "uppercase" }}>
-            nealdaftary.com
+          <div style={{ width: "40px", height: "3px", background: "#FF5A1F" }} />
+          <span style={{ fontSize: "18px", color: "#B2AEAB", letterSpacing: "4px", textTransform: "uppercase" }}>
+            nealdaftary.live
           </span>
         </div>
 
@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
             style={{
               fontSize: title.length > 20 ? 68 : 96,
               fontWeight: 900,
-              color: "#111010",
+              color: "#F3EEE4",
               lineHeight: 1,
               letterSpacing: "-2px",
             }}
@@ -46,7 +46,7 @@ export async function GET(req: NextRequest) {
           <div
             style={{
               fontSize: 26,
-              color: "#6B665E",
+              color: "#B2AEAB",
               letterSpacing: "2px",
               textTransform: "uppercase",
               lineHeight: 1.4,
@@ -64,12 +64,12 @@ export async function GET(req: NextRequest) {
               alignItems: "center",
               gap: "12px",
               fontSize: "18px",
-              color: "#C2410C",
+              color: "#FF5A1F",
               letterSpacing: "3px",
               textTransform: "uppercase",
             }}
           >
-            <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#C2410C" }} />
+            <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#FF5A1F" }} />
             AI · ML · Computer Vision
           </div>
           <div style={{ fontSize: "16px", color: "#8F897F" }}>Ahmedabad, India</div>

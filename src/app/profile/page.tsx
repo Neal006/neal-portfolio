@@ -1,120 +1,127 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Rv from "@/components/tv/Rv";
+import Teletext, { type TtPage } from "@/components/tv/Teletext";
 import TvFooter from "@/components/tv/TvFooter";
-import { achievements, education, experience, leadership, ossHighlights, personal, publication, skills } from "@/data/profile";
+import { H, L } from "@/components/tv/tt";
+import { achievements, education, leadership, personal, publication, skills } from "@/data/profile";
 
 export const metadata: Metadata = {
   title: "Profile",
   description: `${personal.name}: ${personal.pitch}`,
 };
 
-const Section = ({ id, label, children }: { id?: string; label: string; children: React.ReactNode }) => (
-  <section id={id} style={{ marginTop: "clamp(56px, 8vw, 128px)", scrollMarginTop: 90 }}>
-    <h2 className="ui kicker" style={{ marginBottom: 18, fontWeight: 400 }}>{label}</h2>
-    {children}
-  </section>
-);
+/* The publication is not an award: it has page 103 to itself. */
+const awards = achievements.filter((a) => a.title !== "Published author");
+
+const pages: TtPage[] = [
+  {
+    no: 100,
+    title: "About",
+    key: "red",
+    content: (
+      <>
+        <H i={0}>{personal.name.toUpperCase()}</H>
+        <Image
+          className="tt-img"
+          src="/images/neal-teletext.png"
+          alt={`Teletext-style portrait of ${personal.name}`}
+          width={56}
+          height={64}
+          unoptimized
+          priority
+        />
+        <L i={1} c="y">{personal.role}</L>
+        <L i={2} c="c">{personal.location}</L>
+        <L i={3}>{personal.pitch}</L>
+        <L i={4} c="g">NOW</L>
+        <L i={5}>{personal.status}</L>
+        <L i={6} c="m">MORE</L>
+        <L i={7}>101 school | 102 awards | 103 paper | 104 toolkit</L>
+      </>
+    ),
+  },
+  {
+    no: 101,
+    title: "School",
+    key: "green",
+    content: (
+      <>
+        <H i={0} c="g">EDUCATION</H>
+        <L i={1} c="y">{education.school}</L>
+        <L i={2}>{education.degree}</L>
+        <L i={3} c="c">{education.period} | {education.location}</L>
+        <L i={4}>{education.detail}</L>
+        <H i={6} c="m">LEADERSHIP</H>
+        <L i={7} c="y">{leadership.role}</L>
+        <L i={8}>{leadership.org}</L>
+        <L i={9} c="c">{leadership.period} (completed)</L>
+        <L i={10}>{leadership.summary}</L>
+      </>
+    ),
+  },
+  {
+    no: 102,
+    title: "Awards",
+    key: "yellow",
+    content: (
+      <>
+        <H i={0} c="y">AWARDS</H>
+        {awards.flatMap((a, k) => [
+          <L key={`${a.title}-t`} i={1 + k * 3} c="y">{a.title}</L>,
+          <L key={`${a.title}-e`} i={2 + k * 3}>{a.event}</L>,
+          <L key={`${a.title}-d`} i={3 + k * 3} c="c">{a.detail}</L>,
+        ])}
+      </>
+    ),
+  },
+  {
+    no: 103,
+    title: "Paper",
+    key: "cyan",
+    content: (
+      <>
+        <H i={0} c="r">PUBLISHED</H>
+        <L i={1} c="y">{publication.title}</L>
+        <L i={2}>{publication.venue}</L>
+        <L i={3} c="c">{publication.meta}</L>
+        <L i={4}>{publication.summary}</L>
+        {publication.stats.map((x, k) => (
+          <L key={x.label} i={5 + k} c="g">{x.value} {x.label}</L>
+        ))}
+        <L i={8} c="c">
+          <a href={publication.url} target="_blank" rel="noopener noreferrer">Read the paper</a>
+        </L>
+      </>
+    ),
+  },
+  {
+    no: 104,
+    title: "Toolkit",
+    key: "magenta",
+    content: (
+      <>
+        <H i={0} c="c">TOOLKIT</H>
+        {/* one block per group so a column break never strands a heading */}
+        {skills.map((g, k) => (
+          <div key={g.group} style={{ breakInside: "avoid" }}>
+            <L i={1 + k * 2} c={(["y", "g", "m", "c", "r"] as const)[k % 5]}>{g.group.toUpperCase()}</L>
+            <L i={2 + k * 2}>{g.items.join(" · ")}</L>
+          </div>
+        ))}
+      </>
+    ),
+  },
+];
 
 export default function Profile() {
   return (
     <>
-      <main className="page">
-        <p className="ui kicker"><Rv d={0}>{personal.role} • {personal.location}</Rv></p>
-        <h1 className="h-xl" style={{ marginBlock: "18px 28px" }}><Rv d={1}>{personal.name}</Rv></h1>
-        <Rv d={2}>
-          <p className="lede">{personal.pitch}</p>
-        </Rv>
-        <p className="copy" style={{ marginTop: 24 }}>
-          Currently {personal.status}. Studying {education.degree} at {education.school} ({education.period}), {education.detail}.
-        </p>
-        <Image
-          src={personal.photo}
-          alt={`Portrait of ${personal.name}`}
-          width={600}
-          height={800}
-          priority
-          style={{ marginTop: 40, width: "min(320px, 70vw)", height: "auto", filter: "grayscale(1) contrast(1.1)" }}
-        />
-
-        <Section label="Experience">
-          {experience.map((r) => (
-            <div className="row" key={`${r.company}-${r.period}`}>
-              <span className="k ui">{r.period}</span>
-              <div className="v">
-                <p className="lede" style={{ marginBottom: 6 }}>{r.company}</p>
-                <p className="ui kicker" style={{ marginBottom: 16 }}>{r.role} • {r.location}</p>
-                <ul className="bullets">{r.points.map((x) => <li key={x}>{x}</li>)}</ul>
-                <ul className="chips ui" style={{ listStyle: "none", padding: 0, margin: "16px 0 0" }}>
-                  {r.stack.map((s) => <li key={s} className="chip">{s}</li>)}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </Section>
-
-        <Section id="open-source" label="Open source">
-          {ossHighlights.map((o) => (
-            <div className="row" key={`${o.org}-${o.project}`}>
-              <span className="k ui">{o.org}</span>
-              <div className="v">
-                <p className="lede" style={{ marginBottom: 10 }}>{o.project}</p>
-                <p className="copy">{o.summary}</p>
-                <p className="ui" style={{ marginTop: 12, display: "flex", gap: 14, flexWrap: "wrap" }}>
-                  {o.prs.map((p) => (
-                    <a key={p.number} className="ln" href={p.url} target="_blank" rel="noopener noreferrer">#{p.number} ↗</a>
-                  ))}
-                </p>
-              </div>
-            </div>
-          ))}
-          <div className="row">
-            <span className="k ui">All activity</span>
-            <p className="v ui"><a className="ln" href={personal.githubUrl} target="_blank" rel="noopener noreferrer">github.com/{personal.github} ↗</a></p>
-          </div>
-        </Section>
-
-        <Section label="Recognition">
-          {achievements.map((a) => (
-            <div className="row" key={a.title}>
-              <span className="k ui">{a.event}</span>
-              <div className="v"><p className="lede">{a.title}</p><p className="copy">{a.detail}</p></div>
-            </div>
-          ))}
-          <div className="row">
-            <span className="k ui">{publication.venue}</span>
-            <div className="v">
-              <p className="lede"><a href={publication.url} target="_blank" rel="noopener noreferrer">{publication.title} ↗</a></p>
-              <p className="copy">{publication.summary} {publication.meta}.</p>
-            </div>
-          </div>
-          <div className="row">
-            <span className="k ui">{leadership.period}</span>
-            <div className="v"><p className="lede">{leadership.role}, {leadership.org}</p><p className="copy">{leadership.summary}</p></div>
-          </div>
-        </Section>
-
-        <Section label="Toolkit">
-          {skills.map((g) => (
-            <div className="row" key={g.group}>
-              <span className="k ui">{g.group}</span>
-              <ul className="v chips ui" style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                {g.items.map((s) => <li key={s} className="chip">{s}</li>)}
-              </ul>
-            </div>
-          ))}
-        </Section>
-
-        <Section id="contact" label="Contact">
-          <p className="h-xl" style={{ fontSize: "clamp(32px, 6vw, 96px)" }}>
-            <a href={`mailto:${personal.email}`} style={{ overflowWrap: "anywhere" }}>{personal.email}</a>
-          </p>
-          <p className="ui" style={{ marginTop: 28, display: "flex", gap: 20, flexWrap: "wrap" }}>
-            <a className="ln" href={personal.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a className="ln" href={personal.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a className="ln" href={personal.resume} target="_blank" rel="noopener noreferrer">Résumé ↗</a>
-          </p>
-        </Section>
+      <main className="fit">
+        <h1 className="ui kicker">
+          <Rv d={0}>Channel 01 • Profile</Rv>
+        </h1>
+        <Teletext pages={pages} />
       </main>
       <TvFooter />
     </>

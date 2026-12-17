@@ -55,18 +55,21 @@ export default function TvFooter({ source }: { source?: string | null }) {
       <Rv d={9} className="foot-bw">
         <BwToggle />
       </Rv>
-      <Rv d={10} className="foot-src">
-        <span>
-          Source:{" "}
-          {source ? (
-            <a className="ln" href={source} target="_blank" rel="noopener noreferrer">
-              {host}
-            </a>
-          ) : (
-            "—"
-          )}
-        </span>
-      </Rv>
+      {/* undefined: page has no source. null: the project's repo is private. */}
+      {source !== undefined && (
+        <Rv d={10} className="foot-src">
+          <span>
+            Source:{" "}
+            {source ? (
+              <a className="ln" href={source} target="_blank" rel="noopener noreferrer">
+                {host}
+              </a>
+            ) : (
+              "Private"
+            )}
+          </span>
+        </Rv>
+      )}
       <Rv d={11} className="foot-mail">
         <a className="ln" href={`mailto:${personal.email}`}>
           Email

@@ -10,6 +10,12 @@ const subscribe = (cb: () => void) => {
   return () => clearInterval(id);
 };
 const seconds = () => Math.floor((Date.now() - t0) / 1000);
+const NAV = [
+  ["/profile", "Profile"],
+  ["/experience", "Experience"],
+  ["/open-source", "Open Source"],
+  ["/contact", "Contact"],
+] as const;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Tape counter: HH:MM:SS since the page was opened. */
@@ -46,21 +52,13 @@ export default function TvHeader() {
         </Link>
       </Rv>
       <nav className="nav" aria-label="Primary">
-        <Rv d={5}>
-          <Link href="/profile" className="ln" aria-current={cur("/profile")}>
-            Profile
-          </Link>
-        </Rv>
-        <Rv d={5}>
-          <Link href="/profile#open-source" className="ln">
-            Open Source
-          </Link>
-        </Rv>
-        <Rv d={5}>
-          <a href="/profile#contact" className="ln">
-            Contact
-          </a>
-        </Rv>
+        {NAV.map(([href, label]) => (
+          <Rv key={href} d={5}>
+            <Link href={href} className="ln" aria-current={cur(href)}>
+              {label}
+            </Link>
+          </Rv>
+        ))}
       </nav>
     </header>
   );

@@ -145,8 +145,8 @@ export const ossHighlights: OssHighlight[] = [
   {
     org: "Hugging Face",
     project: "Transformers",
-    summary: "Fixed an ImportError that broke model exporters on torch < 2.8 in a 150k★ repo.",
-    prs: prs("huggingface/transformers", [47710, 47711]),
+    summary: "Reported (issue #47710) and fixed an ImportError that broke model exporters on torch < 2.8 in a 150k★ repo.",
+    prs: prs("huggingface/transformers", [47711]),
   },
   {
     org: "Google DeepMind",
